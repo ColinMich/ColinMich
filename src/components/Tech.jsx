@@ -1,43 +1,25 @@
-import React, { useState, useEffect } from "react";
-import { BallCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
+import { motion } from "framer-motion";
 import { technologies } from "../constants";
+import { SectionWrapper } from "../hoc";
+import { styles } from "../styles";
 
-const Tech = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      return window.matchMedia("(max-width: 768px)").matches;
-    };
-    
-    setIsMobile(checkMobile());
-    
-    const handleResize = () => {
-      setIsMobile(checkMobile());
-    };
-    
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  return (
-    <div className={`flex ${isMobile ? 'flex-col items-center' : 'flex-row flex-wrap justify-center'} gap-8 ${isMobile ? 'py-4' : 'gap-10'}`}>
-      {technologies.map((technology) => (
-        <div 
-          className={`${isMobile ? 'w-20 h-20' : 'w-28 h-28'} flex items-center justify-center`} 
-          key={technology.name}
-          title={technology.name}
-        >
-          <BallCanvas icon={technology.icon} />
-          {isMobile && (
-            <div className="absolute -bottom-6 text-xs text-center text-gray-600 font-medium">
-            </div>
-          )}
-        </div>
+const Tech = () => (
+  <>
+    <div>
+      <p className={styles.sectionSubText}>Tools of the trade</p>
+      <h2 className={styles.sectionHeadText}>Skills.</h2>
+    </div>
+    <div className='mt-10 grid gap-4 md:grid-cols-2'>
+      {technologies.map((category, index) => (
+        <motion.article key={category.name} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.06 }} className='rounded-2xl border border-white/10 bg-white/[0.035] p-6'>
+          <h3 className='text-sm font-semibold uppercase tracking-[0.14em] text-[#7dd3c7]'>{category.name}</h3>
+          <ul className='mt-4 flex flex-wrap gap-2'>
+            {category.skills.map((skill) => <li key={skill} className='rounded-full border border-white/10 px-3 py-1.5 text-sm text-white/80'>{skill}</li>)}
+          </ul>
+        </motion.article>
       ))}
     </div>
-  );
-};
+  </>
+);
 
-export default SectionWrapper(Tech, "");
+export default SectionWrapper(Tech, "skills");

@@ -1,85 +1,40 @@
-import React from "react";
-import {
-  VerticalTimeline,
-  VerticalTimelineElement,
-} from "react-vertical-timeline-component";
 import { motion } from "framer-motion";
-
-import "react-vertical-timeline-component/style.min.css";
-
+import { education, experiences } from "../constants";
 import { styles } from "../styles";
-import { experiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 
-const ExperienceCard = ({ experience }) => {
-  return (
-    <VerticalTimelineElement
-      contentStyle={{
-        background: "#1d1836",
-        color: "#fff",
-      }}
-      contentArrowStyle={{ borderRight: "7px solid  #232631" }}
-      date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
-      icon={
-        <div className='flex justify-center items-center w-full h-full'>
-          <img
-            src={experience.icon}
-            alt={experience.company_name}
-            className='w-[60%] h-[60%] object-contain'
-          />
-        </div>
-      }
-    >
-      <div>
-        <h3 className='text-white text-[24px] font-bold'>{experience.title}</h3>
-        <p
-          className='text-secondary text-[16px] font-semibold'
-          style={{ margin: 0 }}
-        >
-          {experience.company_name}
-        </p>
-      </div>
+const Experience = () => (
+  <>
+    <motion.div variants={textVariant()}>
+      <p className={styles.sectionSubText}>Professional journey</p>
+      <h2 className={styles.sectionHeadText}>Experience.</h2>
+    </motion.div>
+    <div className='mt-10 max-w-4xl border-l border-white/15 pl-6 sm:pl-9'>
+      {experiences.map((role, index) => (
+        <motion.article key={role.title} className={`relative pb-9 ${index === experiences.length - 1 ? "pb-0" : ""}`}>
+          <span aria-hidden='true' className='absolute -left-[31px] top-2 h-3 w-3 rounded-full border-2 border-[#7dd3c7] bg-primary sm:-left-[43px]' />
+          <p className='text-xs font-medium uppercase tracking-[0.18em] text-[#7dd3c7]'>{role.date}</p>
+          <h3 className='mt-2 text-xl font-semibold text-white'>{role.title}</h3>
+          <p className='mt-1 text-sm text-secondary'>{role.company_name}</p>
+        </motion.article>
+      ))}
+    </div>
+    <motion.div variants={textVariant()} className='mt-20'>
+      <p className={styles.sectionSubText}>Academic background</p>
+      <h2 className={styles.sectionHeadText}>Education.</h2>
+    </motion.div>
+    <div className='mt-10 grid max-w-5xl gap-4 md:grid-cols-2'>
+      {education.map((item) => (
+        <article key={item.program} className='rounded-2xl border border-white/10 bg-white/[0.035] p-6'>
+          <h3 className='text-lg font-semibold text-white'>{item.program}</h3>
+          <p className='mt-2 text-sm leading-6 text-secondary'>{item.institution}</p>
+          {item.detail && <p className='mt-3 text-sm text-[#7dd3c7]'>{item.detail}</p>}
+          {item.date && <p className='mt-3 text-xs uppercase tracking-wider text-[#7dd3c7]'>{item.date}</p>}
+        </article>
+      ))}
+    </div>
+  </>
+);
 
-      <ul className='mt-5 list-disc ml-5 space-y-2'>
-        {experience.points.map((point, index) => (
-          <li
-            key={`experience-point-${index}`}
-            className='text-white-100 text-[14px] pl-1 tracking-wider'
-          >
-            {point}
-          </li>
-        ))}
-      </ul>
-    </VerticalTimelineElement>
-  );
-};
-
-const Experience = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} text-center`}>
-          What I have done so far
-        </p>
-        <h2 className={`${styles.sectionHeadText} text-center`}>
-          Work Experience.
-        </h2>
-      </motion.div>
-
-      <div className='mt-20 flex flex-col'>
-        <VerticalTimeline>
-          {experiences.map((experience, index) => (
-            <ExperienceCard
-              key={`experience-${index}`}
-              experience={experience}
-            />
-          ))}
-        </VerticalTimeline>
-      </div>
-    </>
-  );
-};
-
-export default SectionWrapper(Experience, "work");
+export default SectionWrapper(Experience, "experience");

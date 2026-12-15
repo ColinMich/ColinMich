@@ -1,10 +1,12 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
+import { useGLTF } from "@react-three/drei/core/Gltf.js";
+
 import CanvasLoader from "../Loader";
 
 const Computers = ({ isMobile }) => {
-  const computer = useGLTF("/pc_desk/scene.glb"); 
+  const computer = useGLTF("/pc_desk/scene.glb");
 
   return (
     <mesh>
@@ -30,12 +32,9 @@ const Computers = ({ isMobile }) => {
 
 const ComputersCanvas = () => {
   const [isMobile, setIsMobile] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-
-    const mediaQuery = window.matchMedia("(max-width: 768px)");
+    const mediaQuery = window.matchMedia("(max-width: 640px)");
     setIsMobile(mediaQuery.matches);
 
     const handler = (e) => setIsMobile(e.matches);
@@ -44,39 +43,16 @@ const ComputersCanvas = () => {
     return () => mediaQuery.removeEventListener("change", handler);
   }, []);
 
-  // If not mounted or we detect low-performance device, show fallback
-  if (!mounted || (typeof window !== 'undefined' && 
-      (isMobile && !window.matchMedia("(min-resolution: 2dppx)").matches))) {
-    return (
-      <div className="w-full h-[300px] flex items-center justify-center">
-        <img
-          src="/pc-preview.webp"
-          alt="Portfolio preview"
-          className="max-w-full h-auto object-contain"
-          loading="lazy"
-        />
-      </div>
-    );
-  }
-
   return (
     <Canvas
       frameloop='demand'
       shadows={false}
-      dpr={Math.min(window.devicePixelRatio, 1.5)} // Limit DPR on mobile
-      camera={{ 
-        position: isMobile ? [15, 2, 3] : [20, 3, 5], 
-        fov: isMobile ? 30 : 25 
+      dpr={Math.min(window.devicePixelRatio, 1.5)}
+      camera={{
+        position: isMobile ? [15, 2, 3] : [20, 3, 5],
+        fov: isMobile ? 30 : 25,
       }}
-      gl={{ 
-        preserveDrawingBuffer: true, 
-        antialias: !isMobile, // Disable antialiasing on mobile for performance
-        powerPreference: isMobile ? "default" : "high-performance",
-        precision: isMobile ? "mediump" : "lowp"
-      }}
-      style={{ 
-        touchAction: 'none' // Prevent browser gestures from interfering
-      }}
+      gl={{ powerPreference: "low-power", antialias: false }}
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
@@ -89,7 +65,6 @@ const ComputersCanvas = () => {
         />
         <Computers isMobile={isMobile} />
       </Suspense>
-      <Preload all />
     </Canvas>
   );
 };

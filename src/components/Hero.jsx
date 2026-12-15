@@ -1,40 +1,42 @@
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+const ComputersCanvas = lazy(() => import("./canvas/Computers"));
 
 const Hero = () => {
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
+    <section className='relative min-h-[680px] h-[100svh] max-h-[1000px] w-full mx-auto'>
       <div
-        className={`absolute inset-0 top-[120px]  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
+        className={`absolute inset-0 top-[150px] sm:top-[190px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
       >
         <div className='flex flex-col justify-center items-center mt-5'>
         </div>
 
         <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm{" "}
-            <span className='bg-gradient-to-r from-violet-400 to-indigo-500 bg-clip-text text-transparent'>
-              Colin Michael
-            </span>
+          <p className='text-sm uppercase tracking-[0.24em] text-secondary'>Software Engineer II · Torcue AI</p>
+          <h1 className={`${styles.heroHeadText} max-w-3xl text-white`}>
+            Colin Michael<span className='text-[#7dd3c7]'>.</span>
           </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100 max-w-2xl`}>
-            Full-Stack Developer <br className='sm:block hidden' />
-            React, Next.js, Node.js, PostgreSQL
+          <p className={`${styles.heroSubText} mt-4 text-white-100 max-w-2xl`}>
+            Full Stack Software Engineer <br className='sm:block hidden' />
+            Building thoughtful products, with an interest in AI engineering.
           </p>
+          <div className='mt-8 flex flex-wrap gap-3'>
+            <a href='#work' className='rounded-full bg-[#d8eee8] px-6 py-3 text-sm font-semibold text-[#101a1a] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3c7]'>Explore projects</a>
+            <a href='#contact' className='rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3c7]'>Get in touch</a>
+          </div>
         </div>
       </div>
-      <div className="absolute inset-0 top-[150px] w-full h-full">
-      <ComputersCanvas />
-      </div>
-
+      <Suspense fallback={null}>
+        <ComputersCanvas />
+      </Suspense>
 
       <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
         <a href='#about'>
           <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
             <motion.div
-              animate={{
+              animate={window.matchMedia("(prefers-reduced-motion: reduce)").matches ? {} : {
                 y: [0, 24, 0],
               }}
               transition={{

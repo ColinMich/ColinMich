@@ -1,15 +1,20 @@
 import { useState, useRef, Suspense } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial, Preload } from "@react-three/drei";
+import { Points } from "@react-three/drei/core/Points.js";
+import { PointMaterial } from "@react-three/drei/core/PointMaterial.js";
 import * as random from "maath/random/dist/maath-random.esm";
+import { useReducedMotion } from "framer-motion";
 
 const Stars = (props) => {
+  const reduceMotion = useReducedMotion();
   const ref = useRef();
-  const [sphere] = useState(() => random.inSphere(new Float32Array(5000), { radius: 1.2 }));
+  const [sphere] = useState(() => random.inSphere(new Float32Array(5000 * 3), { radius: 1.2 }));
 
   useFrame((state, delta) => {
-    ref.current.rotation.x -= delta / 10;
-    ref.current.rotation.y -= delta / 15;
+    if (!reduceMotion) {
+      ref.current.rotation.x -= delta / 10;
+      ref.current.rotation.y -= delta / 15;
+    }
   });
 
   return (
@@ -28,14 +33,13 @@ const Stars = (props) => {
 };
 
 const StarsCanvas = () => {
+  const reduceMotion = useReducedMotion();
   return (
     <div className='w-full h-auto absolute inset-0 z-[-1]'>
-      <Canvas camera={{ position: [0, 0, 1] }}>
+      <Canvas frameloop={reduceMotion ? "demand" : "always"} dpr={reduceMotion ? 1 : [1, 1.5]} camera={{ position: [0, 0, 1] }}>
         <Suspense fallback={null}>
           <Stars />
         </Suspense>
-
-        <Preload all />
       </Canvas>
     </div>
   );

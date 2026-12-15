@@ -1,4 +1,5 @@
-import { Html, useProgress } from "@react-three/drei";
+import { Html } from "@react-three/drei/web/Html.js";
+import { useProgress } from "@react-three/drei/core/Progress.js";
 
 const CanvasLoader = () => {
   const { progress } = useProgress();

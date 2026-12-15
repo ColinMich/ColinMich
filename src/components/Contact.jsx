@@ -1,136 +1,57 @@
-import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
-
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { github } from "../assets";
+const EarthCanvas = lazy(() => import("./canvas/Earth"));
 
-const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+const DeferredEarth = () => {
+  const containerRef = useRef(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
 
-  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || !("IntersectionObserver" in window)) {
+      setIsNearViewport(true);
+      return undefined;
+    }
 
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsNearViewport(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "250px" });
 
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "JavaScript Mastery",
-          from_email: form.email,
-          to_email: "sujata@jsmastery.pro",
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
-        }
-      );
-  };
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
-            <input
-              type='text'
-              name='name'
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your good name?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
-            <input
-              type='email'
-              name='email'
-              value={form.email}
-              onChange={handleChange}
-              placeholder="What's your web address?"
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
-            <textarea
-              rows={7}
-              name='message'
-              value={form.message}
-              onChange={handleChange}
-              placeholder='What you want to say?'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
+    <div ref={containerRef} aria-hidden='true' className='h-56 w-full lg:h-64 lg:w-64'>
+      {isNearViewport && <Suspense fallback={null}><EarthCanvas /></Suspense>}
     </div>
   );
 };
+
+const Contact = () => (
+  <div className='flex flex-col gap-8 rounded-3xl border border-white/10 bg-[#111817] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between'>
+    <div className='max-w-2xl lg:flex-1'>
+      <p className={styles.sectionSubText}>Get in touch</p>
+      <h2 className={`${styles.sectionHeadText} mt-2`}>Let’s build something useful.</h2>
+      <p className='mt-5 max-w-xl leading-7 text-secondary'>For professional conversations and project discussions, find me on GitHub.</p>
+    </div>
+    <div className='flex flex-wrap gap-3'>
+    <a href='https://www.linkedin.com/in/colin-michael-d16/' target='_blank' rel='noreferrer' aria-label='Connect with Colin Michael on LinkedIn' className='inline-flex w-fit items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white transition hover:border-[#7dd3c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3c7]'>
+      <svg aria-hidden='true' viewBox='0 0 24 24' className='h-5 w-5 fill-current text-[#7dd3c7]'><path d='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.85-3.037-1.851 0-2.134 1.445-2.134 2.939v5.667H9.355V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z'/></svg>
+      Connect on LinkedIn <span aria-hidden='true'>↗</span>
+    </a>
+    <a href='https://github.com/ColinMich' target='_blank' rel='noreferrer' aria-label='Visit Colin Michael on GitHub' className='inline-flex w-fit items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white transition hover:border-[#7dd3c7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3c7]'>
+      <img src={github} alt='' className='h-5 w-5 object-contain' />
+      GitHub profile <span aria-hidden='true'>↗</span>
+    </a>
+    </div>
+    <DeferredEarth />
+  </div>
+);
 
 export default SectionWrapper(Contact, "contact");
