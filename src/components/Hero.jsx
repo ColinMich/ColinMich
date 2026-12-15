@@ -28,7 +28,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-
       <Suspense fallback={null}>
         <ComputersCanvas />
       </Suspense>
