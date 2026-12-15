@@ -40,21 +40,22 @@ const About = () => {
     <>
       <motion.div variants={textVariant()}>
         <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
+        <h2 className={styles.sectionHeadText}>A little about me.</h2>
       </motion.div>
 
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-7xl leading-[30px]'
-      >
-<p>“Optimism is an occupational hazard of programming; feedback is the treatment.” - Kent Beck &nbsp; </p>
-
-As a driven software developer, I specialize in building robust, scalable web applications using React, Node.js, Next.js, and PostgreSQL. I’m passionate about transforming ambitious ideas into reliable, production-ready technology through disciplined development and continuous feedback.
-
-My experience spans full-stack development, cloud deployment, and machine learning integration, with a strong focus on delivering measurable impact and exceptional user experiences. I thrive in agile, collaborative environments where experimentation and evidence-based decision-making drive innovation.
-
-Always eager to connect with professionals who value craftsmanship, data-driven thinking, and meaningful collaboration to create technologies that move businesses forward.
-      </motion.p>
+      <div className='mt-8 grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)] lg:gap-16'>
+        <motion.p
+          variants={fadeIn("", "", 0.1, 1)}
+          className='text-secondary text-base max-w-4xl leading-8'
+        >
+          I’m a full-stack software engineer at Torcue AI, building web applications across the frontend and backend. My work is grounded in modern JavaScript and Python tools, with a growing focus on practical AI applications.
+          <br /><br />I hold a B.Tech in Computer Science and Engineering with a minor in Robotics and Automation from Rajagiri School of Engineering & Technology, Kochi. I’m currently pursuing an e-M.Tech in AI, ML & Data Science at IIIT Kottayam.
+        </motion.p>
+        <motion.figure variants={fadeIn("up", "tween", 0.15, 0.6)} className='relative mx-auto w-full max-w-sm lg:mx-0 lg:justify-self-end'>
+          <img src='/images/colin-michael.jpg' alt='Colin Michael in a charcoal suit and tie' width='896' height='1068' loading='lazy' className='aspect-[4/5] w-full rounded-2xl object-cover object-top' />
+          <figcaption className='mt-3 text-xs uppercase tracking-[0.18em] text-secondary'>Colin Michael · Software Engineer II</figcaption>
+        </motion.figure>
+      </div>
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (

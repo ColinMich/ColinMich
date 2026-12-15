@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
+import { useGLTF } from "@react-three/drei/core/Gltf.js";
 
 import CanvasLoader from "../Loader";
 
@@ -35,7 +36,7 @@ const ComputersCanvas = () => {
 
   useEffect(() => {
     // Add a listener for changes to the screen size
-    const mediaQuery = window.matchMedia('(max-width: 200px)');
+    const mediaQuery = window.matchMedia('(max-width: 640px)');
 
     // Set the initial value of the `isMobile` state variable
     setIsMobile(mediaQuery.matches);
@@ -60,7 +61,7 @@ const ComputersCanvas = () => {
       shadows
       dpr={[1, 2]}
       camera={{ position: [20, 3, 5], fov: 25 }}
-      gl={{ preserveDrawingBuffer: true }}
+      gl={{ powerPreference: "low-power", antialias: false }}
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
@@ -71,7 +72,6 @@ const ComputersCanvas = () => {
         <Computers isMobile={isMobile} />
       </Suspense>
 
-      <Preload all />
     </Canvas>
   );
 };

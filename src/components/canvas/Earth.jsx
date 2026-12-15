@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
+import { useGLTF } from "@react-three/drei/core/Gltf.js";
 
 import CanvasLoader from "../Loader";
 
@@ -35,7 +36,6 @@ const EarthCanvas = () => {
         />
         <Earth />
 
-        <Preload all />
       </Suspense>
     </Canvas>
   );

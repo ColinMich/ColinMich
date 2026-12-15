@@ -44,7 +44,7 @@ const Navbar = () => {
           <p className="text-white text-[18px] font-bold cursor-pointer flex ">
             Colin Michael 
             &nbsp;
-            <span className='sm:block hidden'> | Software Developer</span>
+            <span className='sm:block hidden text-secondary'> | Software Engineer II</span>
           </p>
         </Link>
 
@@ -63,12 +63,9 @@ const Navbar = () => {
         </ul>
 
         <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain cursor-pointer'
-            onClick={() => setToggle(!toggle)}
-          />
+          <button type='button' aria-label={toggle ? "Close navigation" : "Open navigation"} aria-expanded={toggle} onClick={() => setToggle(!toggle)} className='rounded-md p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7dd3c7]'>
+            <img src={toggle ? close : menu} alt='' className='w-[24px] h-[24px] object-contain' />
+          </button>
 
           <div
             className={`${
